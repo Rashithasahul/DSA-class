@@ -1,0 +1,169 @@
+📋 Method Comparison Table
+
+Length/Size
+
+| **Operation**  | **C++**                        | **Java**                | **Python**            |
+| -------------- | ------------------------------ | ----------------------- | --------------------- |
+| **Get length** | `str.length()` or `str.size()` | `str.length()`          | `len(str)`            |
+| **Example**    | `"Nxtwave".length()` → `7`     | `"Java".length()` → `4` | `len("Python")` → `6` |
+
+ Searching
+
+| **Operation**       | **C++**                   | **Java**                 | **Python**            |
+| ------------------- | ------------------------- | ------------------------ | --------------------- |
+| **Find substring**  | `str.find("sub")`         | `str.indexOf("sub")`     | `str.find("sub")`     |
+| **Find from start** | Returns index or `npos`   | Returns index or `-1`    | Returns index or `-1` |
+| **Find from end**   | `str.rfind("sub")`        | `str.lastIndexOf("sub")` | `str.rfind("sub")`    |
+| **Check contains**  | `str.find("sub") != npos` | `str.contains("sub")`    | `"sub" in str`        |
+
+CASE CONVERSION 
+
+| **Operation**    | **C++**                           | **Java**            | **Python**         |
+| ---------------- | --------------------------------- | ------------------- | ------------------ |
+| **To uppercase** | `std::toupper()` or `transform()` | `str.toUpperCase()` | `str.upper()`      |
+| **To lowercase** | `std::tolower()` or `transform()` | `str.toLowerCase()` | `str.lower()`      |
+| **Capitalize**   | Manual                            | Manual              | `str.capitalize()` |
+| **Title case**   | Manual                            | Manual              | `str.title()`      |
+
+
+// C++ (requires algorithm header)
+#include <algorithm>
+string str = "python";
+transform(str.begin(), str.end(), str.begin(), ::toupper);
+cout << str;  // "PYTHON"
+
+
+// Java
+String str = "python";
+System.out.println(str.toUpperCase());  // "PYTHON"
+System.out.println(str.toLowerCase());  // "python"
+
+# Python
+str = "python"
+print(str.upper())        # "PYTHON"
+print(str.lower())        # "python"
+print(str.capitalize())   # "Python"
+print(str.title())        # "Python"
+
+TRIMMING 
+
+| **Operation**       | **C++**                      | **Java**     | **Python**     |
+| ------------------- | ---------------------------- | ------------ | -------------- |
+| **Trim whitespace** | Manual (`find_first_not_of`) | `str.trim()` | `str.strip()`  |
+| **Trim left**       | Manual                       | Manual       | `str.lstrip()` |
+| **Trim right**      | Manual                       | Manual       | `str.rstrip()` |
+
+
+// C++ - no built-in trim
+string str = "  Nxtwave  ";
+str.erase(0, str.find_first_not_of(" \t"));
+str.erase(str.find_last_not_of(" \t") + 1);
+
+// Java
+String str = "   Java   ";
+System.out.println(str.trim());  // "Java"
+
+# Python
+str = "   Python   "
+print(str.strip())    # "Python"
+print(str.lstrip())   # "Python   "
+print(str.rstrip())   # "   Python"
+
+REPLACE
+
+| **Operation**    | **C++**                      | **Java**                        | **Python**              |
+| ---------------- | ---------------------------- | ------------------------------- | ----------------------- |
+| **Replace all**  | `str.replace(pos, len, new)` | `str.replace(old, new)`         | `str.replace(old, new)` |
+| **Replace char** | `str.replace(pos, len, new)` | `str.replace(oldChar, newChar)` | `str.replace(old, new)` |
+
+// C++ - replace at specific position
+string str = "Nxtwave";
+str.replace(3, 4, "Nexthop");  // "NxtNexthop"
+
+// Java - replace all occurrences
+String str = "Java";
+System.out.println(str.replace('a', 'b'));  // "Jbvb"
+
+# Python - replace all occurrences
+str = "Hello, world!"
+print(str.replace("world", "Python"))  # "Hello, Python!"
+
+SPLITTING
+
+| **Operation**         | **C++**              | **Java**           | **Python**       |
+| --------------------- | -------------------- | ------------------ | ---------------- |
+| **Split string**      | Using `stringstream` | `str.split(regex)` | `str.split(sep)` |
+| **Default delimiter** | Manual               | Whitespace         | Whitespace       |
+
+
+// C++ - using stringstream
+string data = "1,5,9,32,54";
+stringstream ss(data);
+string token;
+while (getline(ss, token, ',')) {
+    cout << token << endl;
+}
+
+// Java - split with regex
+String str = "Java,HTML,CSS";
+String[] parts = str.split(",");
+for (String part : parts) {
+    System.out.println(part);
+}
+
+# Python - split with separator
+str = "one,two,three"
+print(str.split(','))  # ['one', 'two', 'three']
+
+
+Joining
+
+| **Operation**    | **C++**     | **Java**        | **Python**           |
+| ---------------- | ----------- | --------------- | -------------------- |
+| **Join strings** | Manual loop | `String.join()` | `str.join(iterable)` |
+
+
+// C++ - manual join
+vector<string> items = {"2023", "08", "19"};
+string result;
+for (size_t i = 0; i < items.size(); i++) {
+    result += items[i];
+    if (i != items.size() - 1) result += "-";
+}
+
+// Java - join with delimiter
+String[] items = {"2023", "08", "19"};
+String result = String.join("-", items);
+System.out.println(result);  // "2023-08-19"
+
+
+# Python - join with delimiter
+items = ["2023", "08", "19"]
+result = "-".join(items)
+print(result)  # "2023-08-19"
+
+| **Operation**        | **C++**              | **Java**                      | **Python**                     |
+| -------------------- | -------------------- | ----------------------------- | ------------------------------ |
+| **Compare**          | `str.compare(other)` | `str.equals(other)`           | `str == other`                 |
+| **Case insensitive** | Manual               | `str.equalsIgnoreCase(other)` | `str.lower() == other.lower()` |
+| **Return value**     | `0` if equal         | Boolean                       | Boolean                        |
+
+
+// C++ - returns 0 if equal
+string s1 = "Nxtwave", s2 = "Nxtwave";
+if (s1.compare(s2) == 0) {
+    cout << "Equal";
+}
+
+// Java - returns boolean
+String s1 = "Hello", s2 = "Hello";
+System.out.println(s1.equals(s2));           // true
+System.out.println(s1.equalsIgnoreCase("hello")); // true
+
+# Python - returns boolean
+s1 = "Python"
+s2 = "Python"
+print(s1 == s2)           # True
+print(s1.lower() == "python")  # True
+
+
