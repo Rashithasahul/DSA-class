@@ -1,0 +1,235 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool isAnagram(string s, string t) {
+
+    if (s.size() != t.size()) {
+        return false;
+    }
+
+    unordered_map<char, int> mp;
+
+    // Count characters in s
+    for (auto ch : s) {
+        if (mp.find(ch) == mp.end()) {
+            mp[ch] = 1;
+        }
+        else {
+            mp[ch]++;
+        }
+    }
+
+    // Decrease counts using characters in t
+    for (auto ch : t) {
+        if (mp.find(ch) == mp.end()) {
+            return false;
+        }
+        else {
+            mp[ch]--;
+        }
+    }
+
+    // Check remaining frequencies
+    for (auto val : mp) {
+        if (val.second != 0) {
+            return false;
+        }
+    }
+
+    return true;
+} 
+
+
+
+Machi, your code is **correct!** 🎉 You have used `unordered_map` to solve the Anagram problem.
+
+Let's understand the complete logic step by step.
+
+## **1. What is the question asking?**
+
+Two strings are anagrams if they contain:
+
+- The same characters.
+- The same number of occurrences of each character.
+- The order can be different.
+
+Example:
+
+```
+s = "listen"
+t = "silent"
+```
+
+Output: `true`
+
+## **2. Dry run your code**
+
+Let's take:
+
+```
+s = "aabbc"
+t = "abcab"
+```
+
+### **Step 1: Check string lengths**
+
+```
+if (s.size() != t.size()) {
+    return false;
+}
+```
+
+Both lengths are 5.
+
+So, continue.
+
+### **Step 2: Count characters in&#x20;**`s`
+
+```
+for (auto ch : s) {
+    if (mp.find(ch) == mp.end()) {
+        mp[ch] = 1;
+    }
+    else {
+        mp[ch]++;
+    }
+}
+```
+
+Let's understand how the map changes:
+
+| Character | What happens     | Map   |
+| --------- | ---------------- | ----- |
+| a         | First occurrence | a = 1 |
+| a         | Already exists   | a = 2 |
+| b         | First occurrence | b = 1 |
+| b         | Already exists   | b = 2 |
+| c         | First occurrence | c = 1 |
+
+**Map after counting&#x20;**`s`
+
+a
+
+**2**
+
+b
+
+**2**
+
+c
+
+**1**
+
+### **Step 3: Decrease counts using&#x20;**`t`
+
+```
+for (auto ch : t) {
+    if (mp.find(ch) == mp.end()) {
+        return false;
+    }
+    else {
+        mp[ch]--;
+    }
+}
+```
+
+Here, we visit `"abcab"`.
+
+| Character | Operation | Map after operation |
+| --------- | --------- | ------------------- |
+| a         | 2 - 1     | a = 1               |
+| b         | 2 - 1     | b = 1               |
+| c         | 1 - 1     | c = 0               |
+| a         | 1 - 1     | a = 0               |
+| b         | 1 - 1     | b = 0               |
+
+Now the map contains:
+
+```
+a = 0
+b = 0
+c = 0
+```
+
+### **Step 4: Check remaining frequencies**
+
+```
+for (auto val : mp) {
+    if (val.second != 0) {
+        return false;
+    }
+}
+```
+
+Here:
+
+- `val.first` represents the character.
+- `val.second` represents its frequency.
+
+All frequencies are zero.
+
+Therefore, return `true`.
+
+## **3. Important concept: Why&#x20;**`mp.find(ch) == mp.end()`**?**
+
+Suppose:
+
+```
+s = "aabb"
+t = "aabc"
+```
+
+When we visit `c` in `t`:
+
+```
+mp.find('c') == mp.end()
+```
+
+This means `c` does not exist in our map.
+
+Therefore:
+
+```
+return false;
+```
+
+Because `s` doesn't contain the character `c`.
+
+## **4. Your practice challenge**
+
+Let's check whether you really understand the logic.
+
+**Test your understanding**
+
+**1. Suppose s = "aabbc". What is the frequency of 'a' after the first loop?**
+
+1
+
+2
+
+3
+
+**2. Suppose t contains 'd', but s does not contain 'd'. What happens?**
+
+mp['d'] becomes 1
+
+The function returns false
+
+The function returns true
+
+**3. Why do we decrease the frequency in the second loop?**
+
+To count new characters
+
+To match the frequencies of both strings
+
+To sort the map
+
+Check answers
+
+
+
+**Time Complexity:** \\(O(n)\\) average case.
+
+**Space Complexity:** \\(O(k)\\), where \\(k\\) is the number of distinct characters.
+
